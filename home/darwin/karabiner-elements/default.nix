@@ -6,7 +6,7 @@
     privatebrowser = "/Applications/Mullvad Browser.app";
     sync = "/Applications/Nix Apps/Syncthing.app";
     stickies = "/System/Applications/Stickies.app";
-    terminal = "/Applications/Nix Apps/Ghostty.app";
+    terminal = "/Applications/Rex.app";
   };
 in {
   xdg.configFile."karabiner/karabiner.json".source =

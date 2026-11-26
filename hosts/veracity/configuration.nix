@@ -9,7 +9,11 @@
   programs.fish = {
     enable = true;
     loginShellInit = ''
-      fish_add_path --move --prepend --path $HOME/.nix-profile/bin /run/wrappers/bin /etc/profiles/per-user/$USER/bin /run/current-system/sw/bin /nix/var/nix/profiles/default/bin /opt/homebrew/bin /opt/homebrew/sbin
+      fish_add_path --prepend --path --move $HOME/.nix-profile/bin /run/wrappers/bin /etc/profiles/per-user/$USER/bin /run/current-system/sw/bin /nix/var/nix/profiles/default/bin /opt/homebrew/bin /opt/homebrew/sbin
+
+      if set -q REX_BIN_DIR
+        fish_add_path --path --prepend --move $REX_BIN_DIR
+      end
     '';
   };
 
@@ -24,7 +28,7 @@
     casks = [
       # "bitwarden"
       "calibre"
-      "docker"
+      "docker-desktop"
       "dropbox"
       "figma"
       "firefox"
@@ -77,6 +81,7 @@
         "/System/Cryptexes/App/System/Applications/Safari.app"
         {spacer = {small = true;};}
         "/Applications/Nix Apps/Ghostty.app/"
+        "/Applications/Rex.app/"
         {spacer = {small = true;};}
         "/Applications/Spotify.app/"
         "/Applications/Nix Apps/Obsidian.app/"
